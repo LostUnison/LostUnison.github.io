@@ -123,7 +123,7 @@ def header(root):
     <div class="bar-end">
       <button class="icon-btn search-open" id="search-open" type="button" aria-label="Search">{icon("search")}</button>
       <a class="bar-link" href="https://www.youtube.com/@lostunison">YouTube</a>
-      <a class="bar-link" href="https://discord.gg/md4a6BgUTs">Discord</a>
+      <a class="bar-link" href="https://discord.gg/8RkvPmG8gt">Discord</a>
     </div>
   </div>
 </header>
@@ -134,7 +134,7 @@ def foot(root):
     return f"""<footer class="site-footer">
   <div class="inner">
     <span>Guides by Lost Unison</span>
-    <span><a href="https://www.youtube.com/@lostunison">YouTube</a> · <a href="https://discord.gg/md4a6BgUTs">Discord</a></span>
+    <span><a href="https://www.youtube.com/@lostunison">YouTube</a> · <a href="https://discord.gg/8RkvPmG8gt">Discord</a></span>
   </div>
 </footer>
 <script src="{root}js/search-index.js"></script>

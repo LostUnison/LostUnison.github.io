@@ -246,7 +246,7 @@ HEAD = """<!DOCTYPE html>
     <nav class="site-nav" aria-label="Main">
       <a href="{root}index.html"{cur}>Guides</a>
       <a href="https://www.youtube.com/@lostunison">YouTube</a>
-      <a href="https://discord.gg/md4a6BgUTs">Discord</a>
+      <a href="https://discord.gg/8RkvPmG8gt">Discord</a>
     </nav>
   </div>
 </header>
@@ -256,7 +256,7 @@ FOOT = """
 <footer class="site-footer">
   <div class="inner">
     <span>Guides by Lost Unison</span>
-    <span><a href="https://www.youtube.com/@lostunison">YouTube</a> · <a href="https://discord.gg/md4a6BgUTs">Discord</a></span>
+    <span><a href="https://www.youtube.com/@lostunison">YouTube</a> · <a href="https://discord.gg/8RkvPmG8gt">Discord</a></span>
   </div>
 </footer>
 </body>
