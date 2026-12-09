@@ -212,9 +212,39 @@ def sortbar(kind):
     return f'<div class="sortbar"><label for="sort">Sort by</label><select id="sort">{opts}</select></div>'
 
 
+def latest_block():
+    """Home page hero: the guide with the newest published date in guide-dates.json (ties: last in sidebar order).
+    Title, description and thumbnail come from the guide page itself, so a new guide shows up by itself."""
+    slugs = [g["slug"] for g in order]
+    slug = max(slugs, key=lambda s: (guide_date(s), slugs.index(s)))
+    g = by_slug[slug]
+    text = (site / "guides" / f"{slug}.html").read_text(encoding="utf-8")
+    dm = re.search(r'<meta name="description" content="(.*?)">', text, re.S)
+    desc = dm.group(1) if dm else ""
+    im = re.search(r'<main[^>]*>.*?<img(?![^>]*brand-logo)[^>]*?src="\.\./(images/[^"]+)"[^>]*?>', text, re.S)
+    thumb = ""
+    if im:
+        tag = re.search(r'<img(?![^>]*brand-logo)[^>]*?src="\.\./images/[^"]+"[^>]*?>', text[text.find("<main"):], re.S).group(0)
+        wh = "".join(f' {k}="{v}"' for k, v in re.findall(r'\b(width|height)="(\d+)"', tag))
+        thumb = f'<a class="latest-thumb" href="guides/{slug}.html" tabindex="-1" aria-hidden="true"><img src="{im.group(1)}" alt=""{wh} loading="lazy"></a>\n'
+    pub, upd = guide_date(slug), guide_updated(slug)
+    fmt = lambda d: f"{d[8:10]}/{d[5:7]}/{d[:4]}"
+    dates = f'Published <time datetime="{pub}">{fmt(pub)}</time>'
+    if upd != pub:
+        dates += f' · Updated <time datetime="{upd}">{fmt(upd)}</time>'
+    return ('<section class="latest" aria-labelledby="latest-title">\n' + thumb
+            + '<div class="latest-text">\n<p class="latest-tag">Latest guide</p>\n'
+            + f'<h2 id="latest-title"><a href="guides/{slug}.html">{g["title"]}</a></h2>\n'
+            + f'<p class="latest-desc">{desc}</p>\n'
+            + f'<p class="latest-meta">{g["cat"]} · {dates}</p>\n'
+            + f'<a class="latest-btn" href="guides/{slug}.html">Open guide</a>\n</div>\n</section>\n')
+
+
 def add_dates(body):
     """Home page: put data-date on every guide card and the date after its meta line. Safe to run again."""
     body = re.sub(r'<div class="sortbar">.*?</div>\n?', "", body, flags=re.S)
+    body = re.sub(r'<section class="latest".*?</section>\n?', "", body, flags=re.S)
+    body = body.replace("</section>\n", "</section>\n" + latest_block(), 1)
     body = re.sub(r' data-date="[^"]*"', "", body)
     body = re.sub(r' · \d{4}-\d{2}-\d{2}</span></a>', "</span></a>", body)
 
